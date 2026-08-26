@@ -1,0 +1,7 @@
+target/
+.anchor/
+node_modules/
+test-ledger/
+.DS_Store
+**/*keypair.json
+!programs/**/src/**
