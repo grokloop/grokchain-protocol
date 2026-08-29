@@ -15,6 +15,7 @@ declare_id!("GrokCore11111111111111111111111111111111111");
 ```
 
 If `declare_id!` rejects the placeholder, that is expected. Generate a keypair, sync, and put the real pubkey only in source — never treat any id in this document as shipped.
+The crate `declare_id!` is the local keypair pubkey, not a cluster claim.
 
 Anchor instruction/account/event discriminators below assume **Anchor 0.30+** (`sha256("global:<ix>")[0..8]`, `sha256("account:<Name>")[0..8]`, `sha256("event:<Name>")[0..8]`). If the workspace is on a newer Anchor that changes this, recompute and update the tables; do not silently drift.
 

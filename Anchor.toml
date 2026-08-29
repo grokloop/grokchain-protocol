@@ -1,4 +1,4 @@
-# grok_chain_core — local workspace. Program id is local-only (not deployed).
+# grok_chain_core — local keypair, will be the program id once deployed to devnet; not mainnet; not live until a signature exists.
 [toolchain]
 anchor_version = "0.30.1"
 
@@ -7,8 +7,11 @@ resolution = true
 skip-lint = false
 
 [programs.localnet]
-grok_chain_core = "8WDhHSfrz6hMkmX7WteAAmyuWFLryHM2Kfc1r4k8EFXE"
+grok_chain_core = "7UtafKBBWNHEXC9PaNXu8USdZqL6VEWupsL7rS6LeVDj"
 
+
+[programs.devnet]
+grok_chain_core = "7UtafKBBWNHEXC9PaNXu8USdZqL6VEWupsL7rS6LeVDj"
 
 [registry]
 url = "https://api.apr.dev"

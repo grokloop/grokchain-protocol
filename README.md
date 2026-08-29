@@ -7,19 +7,20 @@ This folder is owned by **CORE**. It is the protocol spec and the v1 program tha
 | Path | What it is |
 | --- | --- |
 | `SPEC.md` | Implementable v1 spec (source of truth) |
+| `DEVNET.md` | Live Solana devnet program ids (CORE + PROGRAMS router to allowlist) |
 | `programs/grok_chain_core` | Anchor/Rust crate implementing SPEC.md |
 | `tests/grok_chain_core.ts` | Anchor tests for SPEC.md §16 / §17 |
 | `idl/grok_chain_core.json` | IDL copy. Not a live deployment. |
 | `target/deploy/grok_chain_core-keypair.json` | Local program keypair |
 | `target/deploy/grok_chain_core.so` | SBF artifact from `cargo-build-sbf` |
 
-## Program id (local-only)
+## Program id
 
-`declare_id!` is the pubkey of `target/deploy/grok_chain_core-keypair.json`:
+`declare_id!` is `7UtafKBBWNHEXC9PaNXu8USdZqL6VEWupsL7rS6LeVDj`.
 
-`8WDhHSfrz6hMkmX7WteAAmyuWFLryHM2Kfc1r4k8EFXE`
+That id is **live on Solana devnet** (see `DEVNET.md`). Not mainnet. Localnet tests use the same keypair.
 
-**Local-only. Not deployed. Not devnet. Not mainnet.** Do not paste it into clients as if it were live.
+v1 grant allowlist on devnet is the PROGRAMS router `EYhYtqLViS4H3FNt1Q8nGRHGt9oD87uaNsV2WJMNiRkz`, not the old local `AXprc…` id.
 
 Pinned in `Anchor.toml` / `Cargo.toml`: Anchor 0.30.1 (sha256 `global:` / `account:` / `event:` discriminators per SPEC.md).
 
@@ -44,3 +45,5 @@ cargo-build-sbf --tools-version v1.52 --manifest-path programs/grok_chain_core/C
 - Coin, stake, validators
 
 Read `SPEC.md` before changing Rust.
+
+See LOCALNET-TEST.md for the runnable unit + Anchor localnet commands (anchor test --skip-build).

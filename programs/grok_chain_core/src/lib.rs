@@ -2,7 +2,6 @@
 //! Implements SPEC.md. Not a VM, sequencer, intent router, or coin.
 //!
 //! `declare_id!` is the pubkey of target/deploy/grok_chain_core-keypair.json.
-//! LOCAL-ONLY. Not deployed. Not devnet. Not mainnet.
 
 use anchor_lang::prelude::*;
 
@@ -18,7 +17,8 @@ pub use events::*;
 pub use instructions::*;
 pub use state::*;
 
-declare_id!("8WDhHSfrz6hMkmX7WteAAmyuWFLryHM2Kfc1r4k8EFXE");
+// local keypair, will be the program id once deployed to devnet; not mainnet; not live until a signature exists.
+declare_id!("7UtafKBBWNHEXC9PaNXu8USdZqL6VEWupsL7rS6LeVDj");
 
 #[program]
 pub mod grok_chain_core {
