@@ -1,6 +1,6 @@
 use anchor_lang::prelude::*;
 
-/// SPEC.md §8. Discriminants 0..=15 are stable. Next free code: 16.
+/// SPEC.md §8. Discriminants 0..=15 are stable. Next free code: 17.
 #[error_code]
 pub enum GrokChainError {
     #[msg("root signer does not match GrokAccount.root")]
@@ -35,4 +35,6 @@ pub enum GrokChainError {
     RootMismatch = 14,
     #[msg("grant_count overflow")]
     GrantCountOverflow = 15,
+    #[msg("GrokAccount PDA is already initialized")]
+    GrokAccountAlreadyExists = 16,
 }

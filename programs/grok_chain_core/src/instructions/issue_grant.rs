@@ -1,10 +1,9 @@
 use anchor_lang::prelude::*;
-use anchor_lang::solana_program::{program::invoke_signed, system_instruction};
 
 use crate::constants::{SEED_GRANT, SEED_GROK_ACCOUNT};
 use crate::errors::GrokChainError;
 use crate::events::GrantIssued;
-use crate::instructions::validate_policy_args;
+use crate::instructions::{create_pda_even_if_prefunded, validate_policy_args};
 use crate::state::{Grant, GrantPolicyArgs, GrokAccount};
 
 /// sha256("account:Grant")[0..8] — SPEC.md §5.1
@@ -45,24 +44,16 @@ pub fn handler(ctx: Context<IssueGrant>, args: GrantPolicyArgs) -> Result<()> {
 
     if is_init {
         let space = Grant::SPACE;
-        let lamports = Rent::get()?.minimum_balance(space);
         let grok_key = ctx.accounts.grok_account.key();
         let agent_key = ctx.accounts.agent.key();
         let seeds: &[&[u8]] = &[SEED_GRANT, grok_key.as_ref(), agent_key.as_ref(), &[bump]];
-        invoke_signed(
-            &system_instruction::create_account(
-                ctx.accounts.root.key,
-                ctx.accounts.grant.key,
-                lamports,
-                space as u64,
-                ctx.program_id,
-            ),
-            &[
-                ctx.accounts.root.to_account_info(),
-                ctx.accounts.grant.to_account_info(),
-                ctx.accounts.system_program.to_account_info(),
-            ],
-            &[seeds],
+        create_pda_even_if_prefunded(
+            &ctx.accounts.root.to_account_info(),
+            &ctx.accounts.grant.to_account_info(),
+            &ctx.accounts.system_program.to_account_info(),
+            ctx.program_id,
+            space,
+            seeds,
         )?;
     }
 

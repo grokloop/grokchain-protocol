@@ -82,7 +82,7 @@ mod spec_lock {
     }
 
     #[test]
-    fn error_discriminants_0_to_15() {
+    fn error_discriminants_0_to_16() {
         assert_eq!(GrokChainError::UnauthorizedRoot as u32, 0);
         assert_eq!(GrokChainError::GrantAlreadyActive as u32, 1);
         assert_eq!(GrokChainError::GrantRevoked as u32, 2);
@@ -99,6 +99,7 @@ mod spec_lock {
         assert_eq!(GrokChainError::TargetNotExecutable as u32, 13);
         assert_eq!(GrokChainError::RootMismatch as u32, 14);
         assert_eq!(GrokChainError::GrantCountOverflow as u32, 15);
+        assert_eq!(GrokChainError::GrokAccountAlreadyExists as u32, 16);
     }
 
     #[test]
